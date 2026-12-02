@@ -506,6 +506,90 @@
                 </TabItem>
 
 
+                <!-- ЗАПЧАСТИ -->
+                <TabItem Header="Запчасти">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+
+                            <Button Content="Добавить"
+                    Width="120"
+                    Click="AddPartButton_Click"/>
+
+                            <Button Content="Изменить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Click="EditPartButton_Click"/>
+
+                            <Button Content="Удалить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Background="{DynamicResource ErrorBrush}"
+                    Click="DeletePartButton_Click"/>
+
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="1"
+                  x:Name="PartsDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding part_id}"
+                                    Width="50"/>
+
+                                <DataGridTextColumn Header="Название"
+                                    Binding="{Binding part_name}"
+                                    Width="*"/>
+
+                                <DataGridTextColumn Header="Артикул"
+                                    Binding="{Binding article}"
+                                    Width="110"/>
+
+                                <DataGridTextColumn Header="Категория"
+                                    Binding="{Binding category_name}"
+                                    Width="120"/>
+
+                                <DataGridTextColumn Header="Ед."
+                                    Binding="{Binding unit}"
+                                    Width="55"/>
+
+                                <DataGridTextColumn Header="Закупка"
+                                    Binding="{Binding purchase_price, StringFormat={}{0:N2}}"
+                                    Width="90"/>
+
+                                <DataGridTextColumn Header="Продажа"
+                                    Binding="{Binding sale_price, StringFormat={}{0:N2}}"
+                                    Width="90"/>
+
+                                <DataGridTextColumn Header="На складе"
+                                    Binding="{Binding quantity_in_stock}"
+                                    Width="85"/>
+
+                                <DataGridTextColumn Header="Мин. остаток"
+                                    Binding="{Binding min_stock}"
+                                    Width="90"/>
+
+                                <DataGridTextColumn Header="Поставщик"
+                                    Binding="{Binding supplier_name}"
+                                    Width="130"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
                 <!-- ГРАФИК -->
 
                 <TabItem Header="Статистика">

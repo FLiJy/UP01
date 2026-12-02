@@ -38,7 +38,7 @@ namespace UP01.Pages
             LoadVehicles();
             LoadOrders();
             LoadStatistics();
-
+            LoadParts();
         }
 
 
@@ -87,7 +87,13 @@ namespace UP01.Pages
                     .OrderByDescending(x => x.start_date)
                     .ToList();
         }
-
+        private void LoadParts()
+        {
+            PartsDataGrid.ItemsSource =
+                Core.Core.Context.parts
+                    .OrderBy(x => x.part_name)
+                    .ToList();
+        }
 
 
 
@@ -218,6 +224,35 @@ namespace UP01.Pages
 
                 OrdersDataGrid.ItemsSource = orders.ToList();
             }
+            //ЗАПЧАСТИ
+            else if (AdminTabControl.SelectedIndex == 4)
+            {
+                var parts = Core.Core.Context.parts.AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    parts = parts.Where(x =>
+                        (x.part_name ?? "").ToLower().Contains(search) ||
+                        (x.article ?? "").ToLower().Contains(search) ||
+                        (x.category_name ?? "").ToLower().Contains(search) ||
+                        (x.supplier_name ?? "").ToLower().Contains(search));
+                }
+
+                if (SortComboBox.SelectedIndex == 1)
+                {
+                    parts = parts.OrderBy(x => x.part_name);
+                }
+                else if (SortComboBox.SelectedIndex == 2)
+                {
+                    parts = parts.OrderBy(x => x.category_name);
+                }
+                else
+                {
+                    parts = parts.OrderBy(x => x.part_id);
+                }
+
+                PartsDataGrid.ItemsSource = parts.ToList();
+            }
         }
 
 
@@ -269,6 +304,7 @@ namespace UP01.Pages
             LoadVehicles();
             LoadOrders();
             LoadStatistics();
+            LoadParts();
         }
 
 
@@ -783,6 +819,125 @@ namespace UP01.Pages
                 MessageBox.Show("Сотрудник успешно удалён.");
             }
         }
+
+        // =========================
+        // ЗАПЧАСТИ - ДОБАВЛЕНИЕ
+        // =========================
+
+        private void AddPartButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            PartEditWindow window = new PartEditWindow();
+
+            if (window.ShowDialog() == true)
+            {
+                LoadParts();
+            }
+        }
+
+
+        // =========================
+        // ЗАПЧАСТИ - РЕДАКТИРОВАНИЕ
+        // =========================
+
+        private void EditPartButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            parts selectedPart =
+                PartsDataGrid.SelectedItem as parts;
+
+            if (selectedPart == null)
+            {
+                MessageBox.Show(
+                    "Выберите запчасть для редактирования.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            PartEditWindow window =
+                new PartEditWindow(selectedPart);
+
+            if (window.ShowDialog() == true)
+            {
+                LoadParts();
+            }
+        }
+
+
+        // =========================
+        // ЗАПЧАСТИ - УДАЛЕНИЕ
+        // =========================
+
+        private void DeletePartButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            parts selectedPart =
+                PartsDataGrid.SelectedItem as parts;
+
+            if (selectedPart == null)
+            {
+                MessageBox.Show(
+                    "Выберите запчасть для удаления.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            bool hasOrders = Core.Core.Context.order_parts
+                .Any(x => x.part_id == selectedPart.part_id);
+
+            if (hasOrders)
+            {
+                MessageBox.Show(
+                    "Нельзя удалить эту запчасть, так как она используется в заказах.",
+                    "Удаление невозможно",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show(
+                "Вы действительно хотите удалить запчасть \""
+                + selectedPart.part_name + "\"?",
+                "Подтверждение удаления",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                Core.Core.Context.parts.Remove(selectedPart);
+                Core.Core.Context.SaveChanges();
+
+                LoadParts();
+
+                MessageBox.Show(
+                    "Запчасть успешно удалена.",
+                    "Готово",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось удалить запчасть:\n\n" + ex.Message,
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
     }
 }
 

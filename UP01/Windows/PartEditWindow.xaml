@@ -1,0 +1,94 @@
+﻿<Window x:Class="UP01.Windows.PartEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запчасть"
+        Height="650"
+        Width="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitle"
+                   Text="Добавление запчасти"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <TextBlock Text="Название запчасти"/>
+                <TextBox x:Name="PartNameTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Артикул"/>
+                <TextBox x:Name="ArticleTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Единица измерения"/>
+                <TextBox x:Name="UnitTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Закупочная цена"/>
+                <TextBox x:Name="PurchasePriceTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Продажная цена"/>
+                <TextBox x:Name="SalePriceTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Количество на складе"/>
+                <TextBox x:Name="QuantityTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Минимальный остаток"/>
+                <TextBox x:Name="MinStockTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Поставщик"/>
+                <TextBox x:Name="SupplierTextBox"
+                         Height="30"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Категория"/>
+                <ComboBox x:Name="CategoryComboBox"
+                          Height="30"
+                          Margin="0,5,0,10"
+                          IsEditable="False"/>  
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Сохранить"
+                    Width="110"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена"
+                    Width="100"
+                    Height="35"
+                    Click="CancelButton_Click"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
