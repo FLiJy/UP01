@@ -367,44 +367,34 @@
                             <DataGrid.Columns>
 
                                 <DataGridTextColumn
-                                    Header="ID"
-                                    Binding="{Binding order_id}"
-                                    Width="60"/>
+        Header="ID"
+        Binding="{Binding vehicle_id}"
+        Width="60"/>
 
                                 <DataGridTextColumn
-                                    Header="Фамилия сотрудника"
-                                    Binding="{Binding employees.last_name}"
-                                    Width="150"/>
+        Header="Марка"
+        Binding="{Binding make}"
+        Width="*"/>
 
                                 <DataGridTextColumn
-                                    Header="Имя сотрудника"
-                                    Binding="{Binding employees.first_name}"
-                                    Width="130"/>
+        Header="Модель"
+        Binding="{Binding model}"
+        Width="*"/>
 
                                 <DataGridTextColumn
-                                    Header="Автомобиль"
-                                    Binding="{Binding vehicle_id}"
-                                    Width="100"/>
+        Header="Год"
+        Binding="{Binding year}"
+        Width="80"/>
 
                                 <DataGridTextColumn
-                                    Header="Статус"
-                                    Binding="{Binding status}"
-                                    Width="120"/>
+        Header="Госномер"
+        Binding="{Binding license_plate}"
+        Width="120"/>
 
                                 <DataGridTextColumn
-                                    Header="Начало"
-                                    Binding="{Binding start_date, StringFormat={}{0:dd.MM.yyyy}}"
-                                    Width="110"/>
-
-                                <DataGridTextColumn
-                                    Header="Завершение"
-                                    Binding="{Binding completion_date, StringFormat={}{0:dd.MM.yyyy}}"
-                                    Width="110"/>
-
-                                <DataGridTextColumn
-                                    Header="Сумма"
-                                    Binding="{Binding total_amount, StringFormat={}{0:N2}}"
-                                    Width="120"/>
+        Header="VIN"
+        Binding="{Binding vin}"
+        Width="180"/>
 
                             </DataGrid.Columns>
 
@@ -459,42 +449,53 @@
                             IsReadOnly="True"
                             CanUserSortColumns="True">
 
+
                             <DataGrid.Columns>
 
                                 <DataGridTextColumn
-                                    Header="ID"
-                                    Binding="{Binding order_id}"
-                                    Width="60"/>
+        Header="ID"
+        Binding="{Binding order_id}"
+        Width="60"/>
 
                                 <DataGridTextColumn
-                                    Header="Сотрудник"
-                                    Binding="{Binding employees.first_name}"
-                                    Width="100"/>
+        Header="Фамилия сотрудника"
+        Binding="{Binding employees.last_name}"
+        Width="150"/>
 
                                 <DataGridTextColumn
-                                    Header="Автомобиль"
-                                    Binding="{Binding vehicle_id}"
-                                    Width="100"/>
+        Header="Имя сотрудника"
+        Binding="{Binding employees.first_name}"
+        Width="130"/>
 
                                 <DataGridTextColumn
-                                    Header="Статус"
-                                    Binding="{Binding status}"
-                                    Width="150"/>
+        Header="Марка автомобиля"
+        Binding="{Binding vehicles.make}"
+        Width="130"/>
 
                                 <DataGridTextColumn
-                                    Header="Начало"
-                                    Binding="{Binding start_date}"
-                                    Width="150"/>
+        Header="Модель"
+        Binding="{Binding vehicles.model}"
+        Width="120"/>
 
                                 <DataGridTextColumn
-                                    Header="Завершение"
-                                    Binding="{Binding completion_date}"
-                                    Width="150"/>
+        Header="Статус"
+        Binding="{Binding status}"
+        Width="120"/>
 
                                 <DataGridTextColumn
-                                    Header="Сумма"
-                                    Binding="{Binding total_amount}"
-                                    Width="120"/>
+        Header="Начало"
+        Binding="{Binding start_date, StringFormat={}{0:dd.MM.yyyy}}"
+        Width="110"/>
+
+                                <DataGridTextColumn
+        Header="Завершение"
+        Binding="{Binding completion_date, StringFormat={}{0:dd.MM.yyyy}}"
+        Width="110"/>
+
+                                <DataGridTextColumn
+        Header="Сумма"
+        Binding="{Binding total_amount, StringFormat={}{0:N2}}"
+        Width="120"/>
 
                             </DataGrid.Columns>
 
