@@ -39,6 +39,7 @@ namespace UP01.Pages
             LoadOrders();
             LoadStatistics();
             LoadParts();
+            LoadServices();
         }
 
 
@@ -253,6 +254,29 @@ namespace UP01.Pages
 
                 PartsDataGrid.ItemsSource = parts.ToList();
             }
+            // УСЛУГИ
+            else if (AdminTabControl.SelectedIndex == 5)
+            {
+                var services = Core.Core.Context.services.AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    services = services.Where(x =>
+                        (x.service_name ?? "").ToLower().Contains(search) ||
+                        (x.description ?? "").ToLower().Contains(search));
+                }
+
+                if (SortComboBox.SelectedIndex == 1)
+                {
+                    services = services.OrderBy(x => x.service_name);
+                }
+                else
+                {
+                    services = services.OrderBy(x => x.service_id);
+                }
+
+                ServicesDataGrid.ItemsSource = services.ToList();
+            }
         }
 
 
@@ -305,6 +329,7 @@ namespace UP01.Pages
             LoadOrders();
             LoadStatistics();
             LoadParts();
+            LoadServices();
         }
 
 
@@ -329,7 +354,13 @@ namespace UP01.Pages
                 "\nАвтомобилей: " + vehicles +
                 "\nЗаказов: " + orders;
         }
-
+        private void LoadServices()
+        {
+            ServicesDataGrid.ItemsSource =
+                Core.Core.Context.services
+                    .OrderBy(x => x.service_name)
+                    .ToList();
+        }
 
         private void RefreshStatisticsButton_Click(
             object sender,
@@ -937,6 +968,126 @@ namespace UP01.Pages
                     MessageBoxImage.Error);
             }
         }
+
+        // =========================
+        // УСЛУГИ - ДОБАВЛЕНИЕ
+        // =========================
+
+        private void AddServiceButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            ServiceEditWindow window = new ServiceEditWindow();
+
+            if (window.ShowDialog() == true)
+            {
+                LoadServices();
+            }
+        }
+
+
+        // =========================
+        // УСЛУГИ - РЕДАКТИРОВАНИЕ
+        // =========================
+
+        private void EditServiceButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            services selectedService =
+                ServicesDataGrid.SelectedItem as services;
+
+            if (selectedService == null)
+            {
+                MessageBox.Show(
+                    "Выберите услугу для редактирования.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            ServiceEditWindow window =
+                new ServiceEditWindow(selectedService);
+
+            if (window.ShowDialog() == true)
+            {
+                LoadServices();
+            }
+        }
+
+
+        // =========================
+        // УСЛУГИ - УДАЛЕНИЕ
+        // =========================
+
+        private void DeleteServiceButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            services selectedService =
+                ServicesDataGrid.SelectedItem as services;
+
+            if (selectedService == null)
+            {
+                MessageBox.Show(
+                    "Выберите услугу для удаления.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            bool hasOrders = Core.Core.Context.order_services
+                .Any(x => x.service_id == selectedService.service_id);
+
+            if (hasOrders)
+            {
+                MessageBox.Show(
+                    "Нельзя удалить эту услугу, так как она используется в заказах.",
+                    "Удаление невозможно",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show(
+                "Вы действительно хотите удалить услугу \"" +
+                selectedService.service_name + "\"?",
+                "Подтверждение удаления",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                Core.Core.Context.services.Remove(selectedService);
+
+                Core.Core.Context.SaveChanges();
+
+                LoadServices();
+
+                MessageBox.Show(
+                    "Услуга успешно удалена.",
+                    "Готово",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось удалить услугу:\n\n" + ex.Message,
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
 
     }
 }

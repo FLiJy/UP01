@@ -590,6 +590,71 @@
                     </Grid>
                 </TabItem>
 
+
+                <!-- УСЛУГИ -->
+                <TabItem Header="Услуги">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+
+                            <Button Content="Добавить"
+                    Width="120"
+                    Click="AddServiceButton_Click"/>
+
+                            <Button Content="Изменить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Click="EditServiceButton_Click"/>
+
+                            <Button Content="Удалить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Background="{DynamicResource ErrorBrush}"
+                    Click="DeleteServiceButton_Click"/>
+
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="1"
+                  x:Name="ServicesDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding service_id}"
+                                    Width="50"/>
+
+                                <DataGridTextColumn Header="Название"
+                                    Binding="{Binding service_name}"
+                                    Width="*"/>
+
+                                <DataGridTextColumn Header="Описание"
+                                    Binding="{Binding description}"
+                                    Width="2*"/>
+
+                                <DataGridTextColumn Header="Стоимость"
+                                    Binding="{Binding price, StringFormat={}{0:N2}}"
+                                    Width="120"/>
+
+                                <DataGridTextColumn Header="Время (мин.)"
+                                    Binding="{Binding duration_minutes}"
+                                    Width="110"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
                 <!-- ГРАФИК -->
 
                 <TabItem Header="Статистика">
