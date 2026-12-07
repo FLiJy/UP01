@@ -21,5 +21,8 @@ namespace UP01
         public string last_name { get; set; }
         public string role { get; set; }
         public System.DateTime created_at { get; set; }
+        public Nullable<int> client_id { get; set; }
+    
+        public virtual clients clients { get; set; }
     }
 }

@@ -18,6 +18,7 @@ namespace UP01
         public clients()
         {
             this.vehicles = new HashSet<vehicles>();
+            this.users = new HashSet<users>();
         }
     
         public int client_id { get; set; }
@@ -29,5 +30,7 @@ namespace UP01
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<vehicles> vehicles { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<users> users { get; set; }
     }
 }

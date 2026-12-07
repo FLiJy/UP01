@@ -105,6 +105,7 @@
           <Property Name="last_name" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="role" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="created_at" Type="datetime" Nullable="false" />
+          <Property Name="client_id" Type="int" />
         </EntityType>
         <EntityType Name="vehicles">
           <Key>
@@ -130,7 +131,7 @@
           <Property Name="total_amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="employee_id" Type="int" />
         </EntityType>
-        <Association Name="FK_order_parts_orders">
+        <Association Name="FK__order_par__order__4BAC3F29">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -144,7 +145,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_parts_parts">
+        <Association Name="FK__order_par__part___4CA06362">
           <End Role="parts" Type="Self.parts" Multiplicity="1" />
           <End Role="order_parts" Type="Self.order_parts" Multiplicity="*" />
           <ReferentialConstraint>
@@ -156,7 +157,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_services_orders">
+        <Association Name="FK__order_ser__order__52593CB8">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -170,7 +171,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_services_services">
+        <Association Name="FK__order_ser__servi__534D60F1">
           <End Role="services" Type="Self.services" Multiplicity="1" />
           <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
           <ReferentialConstraint>
@@ -182,7 +183,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_payments_orders">
+        <Association Name="FK__payments__order___59063A47">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -196,7 +197,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_vehicles_clients">
+        <Association Name="FK__vehicles__client__403A8C7D">
           <End Role="clients" Type="Self.clients" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -210,7 +211,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_work_orders_employees">
+        <Association Name="FK__work_orde__emplo__47DBAE45">
           <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -222,7 +223,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_work_orders_vehicles">
+        <Association Name="FK__work_orde__vehic__440B1D61">
           <End Role="vehicles" Type="Self.vehicles" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -233,6 +234,18 @@
             </Principal>
             <Dependent Role="work_orders">
               <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_users_clients">
+          <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="client_id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -248,37 +261,41 @@
           <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="vehicles" EntityType="Self.vehicles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="work_orders" EntityType="Self.work_orders" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_order_parts_orders" Association="Self.FK_order_parts_orders">
+          <AssociationSet Name="FK__order_par__order__4BAC3F29" Association="Self.FK__order_par__order__4BAC3F29">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="order_parts" EntitySet="order_parts" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_parts_parts" Association="Self.FK_order_parts_parts">
+          <AssociationSet Name="FK__order_par__part___4CA06362" Association="Self.FK__order_par__part___4CA06362">
             <End Role="parts" EntitySet="parts" />
             <End Role="order_parts" EntitySet="order_parts" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_services_orders" Association="Self.FK_order_services_orders">
+          <AssociationSet Name="FK__order_ser__order__52593CB8" Association="Self.FK__order_ser__order__52593CB8">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="order_services" EntitySet="order_services" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_services_services" Association="Self.FK_order_services_services">
+          <AssociationSet Name="FK__order_ser__servi__534D60F1" Association="Self.FK__order_ser__servi__534D60F1">
             <End Role="services" EntitySet="services" />
             <End Role="order_services" EntitySet="order_services" />
           </AssociationSet>
-          <AssociationSet Name="FK_payments_orders" Association="Self.FK_payments_orders">
+          <AssociationSet Name="FK__payments__order___59063A47" Association="Self.FK__payments__order___59063A47">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="payments" EntitySet="payments" />
           </AssociationSet>
-          <AssociationSet Name="FK_vehicles_clients" Association="Self.FK_vehicles_clients">
+          <AssociationSet Name="FK__vehicles__client__403A8C7D" Association="Self.FK__vehicles__client__403A8C7D">
             <End Role="clients" EntitySet="clients" />
             <End Role="vehicles" EntitySet="vehicles" />
           </AssociationSet>
-          <AssociationSet Name="FK_work_orders_employees" Association="Self.FK_work_orders_employees">
+          <AssociationSet Name="FK__work_orde__emplo__47DBAE45" Association="Self.FK__work_orde__emplo__47DBAE45">
             <End Role="employees" EntitySet="employees" />
             <End Role="work_orders" EntitySet="work_orders" />
           </AssociationSet>
-          <AssociationSet Name="FK_work_orders_vehicles" Association="Self.FK_work_orders_vehicles">
+          <AssociationSet Name="FK__work_orde__vehic__440B1D61" Association="Self.FK__work_orde__vehic__440B1D61">
             <End Role="vehicles" EntitySet="vehicles" />
             <End Role="work_orders" EntitySet="work_orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_users_clients" Association="Self.FK_users_clients">
+            <End Role="clients" EntitySet="clients" />
+            <End Role="users" EntitySet="users" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
@@ -296,7 +313,8 @@
           <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
-          <NavigationProperty Name="vehicles" Relationship="Self.FK_vehicles_clients" FromRole="clients" ToRole="vehicles" />
+          <NavigationProperty Name="vehicles" Relationship="Self.FK__vehicles__client__403A8C7D" FromRole="clients" ToRole="vehicles" />
+          <NavigationProperty Name="users" Relationship="Self.FK_users_clients" FromRole="clients" ToRole="users" />
         </EntityType>
         <EntityType Name="employees">
           <Key>
@@ -309,7 +327,7 @@
           <Property Name="position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="hire_date" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="is_active" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="work_orders" Relationship="Self.FK_work_orders_employees" FromRole="employees" ToRole="work_orders" />
+          <NavigationProperty Name="work_orders" Relationship="Self.FK__work_orde__emplo__47DBAE45" FromRole="employees" ToRole="work_orders" />
         </EntityType>
         <EntityType Name="order_parts">
           <Key>
@@ -320,8 +338,8 @@
           <Property Name="part_id" Type="Int32" Nullable="false" />
           <Property Name="quantity" Type="Int32" Nullable="false" />
           <Property Name="unit_price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <NavigationProperty Name="work_orders" Relationship="Self.FK_order_parts_orders" FromRole="order_parts" ToRole="work_orders" />
-          <NavigationProperty Name="parts" Relationship="Self.FK_order_parts_parts" FromRole="order_parts" ToRole="parts" />
+          <NavigationProperty Name="work_orders" Relationship="Self.FK__order_par__order__4BAC3F29" FromRole="order_parts" ToRole="work_orders" />
+          <NavigationProperty Name="parts" Relationship="Self.FK__order_par__part___4CA06362" FromRole="order_parts" ToRole="parts" />
         </EntityType>
         <EntityType Name="order_services">
           <Key>
@@ -332,8 +350,8 @@
           <Property Name="service_id" Type="Int32" Nullable="false" />
           <Property Name="quantity" Type="Int32" Nullable="false" />
           <Property Name="unit_price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <NavigationProperty Name="work_orders" Relationship="Self.FK_order_services_orders" FromRole="order_services" ToRole="work_orders" />
-          <NavigationProperty Name="services" Relationship="Self.FK_order_services_services" FromRole="order_services" ToRole="services" />
+          <NavigationProperty Name="work_orders" Relationship="Self.FK__order_ser__order__52593CB8" FromRole="order_services" ToRole="work_orders" />
+          <NavigationProperty Name="services" Relationship="Self.FK__order_ser__servi__534D60F1" FromRole="order_services" ToRole="services" />
         </EntityType>
         <EntityType Name="parts">
           <Key>
@@ -349,7 +367,7 @@
           <Property Name="min_stock" Type="Int32" Nullable="false" />
           <Property Name="supplier_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="category_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="order_parts" Relationship="Self.FK_order_parts_parts" FromRole="parts" ToRole="order_parts" />
+          <NavigationProperty Name="order_parts" Relationship="Self.FK__order_par__part___4CA06362" FromRole="parts" ToRole="order_parts" />
         </EntityType>
         <EntityType Name="payments">
           <Key>
@@ -361,7 +379,7 @@
           <Property Name="amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="payment_method" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="payment_status" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="work_orders" Relationship="Self.FK_payments_orders" FromRole="payments" ToRole="work_orders" />
+          <NavigationProperty Name="work_orders" Relationship="Self.FK__payments__order___59063A47" FromRole="payments" ToRole="work_orders" />
         </EntityType>
         <EntityType Name="services">
           <Key>
@@ -372,7 +390,7 @@
           <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
           <Property Name="price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="duration_minutes" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="order_services" Relationship="Self.FK_order_services_services" FromRole="services" ToRole="order_services" />
+          <NavigationProperty Name="order_services" Relationship="Self.FK__order_ser__servi__534D60F1" FromRole="services" ToRole="order_services" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -395,6 +413,8 @@
           <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="client_id" Type="Int32" />
+          <NavigationProperty Name="clients" Relationship="Self.FK_users_clients" FromRole="users" ToRole="clients" />
         </EntityType>
         <EntityType Name="vehicles">
           <Key>
@@ -407,8 +427,8 @@
           <Property Name="model" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="year" Type="Int32" Nullable="false" />
           <Property Name="license_plate" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="clients" Relationship="Self.FK_vehicles_clients" FromRole="vehicles" ToRole="clients" />
-          <NavigationProperty Name="work_orders" Relationship="Self.FK_work_orders_vehicles" FromRole="vehicles" ToRole="work_orders" />
+          <NavigationProperty Name="clients" Relationship="Self.FK__vehicles__client__403A8C7D" FromRole="vehicles" ToRole="clients" />
+          <NavigationProperty Name="work_orders" Relationship="Self.FK__work_orde__vehic__440B1D61" FromRole="vehicles" ToRole="work_orders" />
         </EntityType>
         <EntityType Name="work_orders">
           <Key>
@@ -421,13 +441,13 @@
           <Property Name="completion_date" Type="DateTime" Precision="3" />
           <Property Name="total_amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="employee_id" Type="Int32" />
-          <NavigationProperty Name="employees" Relationship="Self.FK_work_orders_employees" FromRole="work_orders" ToRole="employees" />
-          <NavigationProperty Name="order_parts" Relationship="Self.FK_order_parts_orders" FromRole="work_orders" ToRole="order_parts" />
-          <NavigationProperty Name="order_services" Relationship="Self.FK_order_services_orders" FromRole="work_orders" ToRole="order_services" />
-          <NavigationProperty Name="payments" Relationship="Self.FK_payments_orders" FromRole="work_orders" ToRole="payments" />
-          <NavigationProperty Name="vehicles" Relationship="Self.FK_work_orders_vehicles" FromRole="work_orders" ToRole="vehicles" />
+          <NavigationProperty Name="employees" Relationship="Self.FK__work_orde__emplo__47DBAE45" FromRole="work_orders" ToRole="employees" />
+          <NavigationProperty Name="order_parts" Relationship="Self.FK__order_par__order__4BAC3F29" FromRole="work_orders" ToRole="order_parts" />
+          <NavigationProperty Name="order_services" Relationship="Self.FK__order_ser__order__52593CB8" FromRole="work_orders" ToRole="order_services" />
+          <NavigationProperty Name="payments" Relationship="Self.FK__payments__order___59063A47" FromRole="work_orders" ToRole="payments" />
+          <NavigationProperty Name="vehicles" Relationship="Self.FK__work_orde__vehic__440B1D61" FromRole="work_orders" ToRole="vehicles" />
         </EntityType>
-        <Association Name="FK_vehicles_clients">
+        <Association Name="FK__vehicles__client__403A8C7D">
           <End Role="clients" Type="Self.clients" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -441,7 +461,19 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_work_orders_employees">
+        <Association Name="FK_users_clients">
+          <End Role="clients" Type="Self.clients" Multiplicity="0..1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="clients">
+              <PropertyRef Name="client_id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__work_orde__emplo__47DBAE45">
           <End Role="employees" Type="Self.employees" Multiplicity="0..1" />
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -453,7 +485,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_parts_orders">
+        <Association Name="FK__order_par__order__4BAC3F29">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -467,7 +499,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_parts_parts">
+        <Association Name="FK__order_par__part___4CA06362">
           <End Role="parts" Type="Self.parts" Multiplicity="1" />
           <End Role="order_parts" Type="Self.order_parts" Multiplicity="*" />
           <ReferentialConstraint>
@@ -479,7 +511,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_services_orders">
+        <Association Name="FK__order_ser__order__52593CB8">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -493,7 +525,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_order_services_services">
+        <Association Name="FK__order_ser__servi__534D60F1">
           <End Role="services" Type="Self.services" Multiplicity="1" />
           <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
           <ReferentialConstraint>
@@ -505,7 +537,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_payments_orders">
+        <Association Name="FK__payments__order___59063A47">
           <End Role="work_orders" Type="Self.work_orders" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -519,7 +551,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_work_orders_vehicles">
+        <Association Name="FK__work_orde__vehic__440B1D61">
           <End Role="vehicles" Type="Self.vehicles" Multiplicity="1">
             <OnDelete Action="Cascade" />
           </End>
@@ -545,35 +577,39 @@
           <EntitySet Name="users" EntityType="Self.users" />
           <EntitySet Name="vehicles" EntityType="Self.vehicles" />
           <EntitySet Name="work_orders" EntityType="Self.work_orders" />
-          <AssociationSet Name="FK_vehicles_clients" Association="Self.FK_vehicles_clients">
+          <AssociationSet Name="FK__vehicles__client__403A8C7D" Association="Self.FK__vehicles__client__403A8C7D">
             <End Role="clients" EntitySet="clients" />
             <End Role="vehicles" EntitySet="vehicles" />
           </AssociationSet>
-          <AssociationSet Name="FK_work_orders_employees" Association="Self.FK_work_orders_employees">
+          <AssociationSet Name="FK_users_clients" Association="Self.FK_users_clients">
+            <End Role="clients" EntitySet="clients" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__work_orde__emplo__47DBAE45" Association="Self.FK__work_orde__emplo__47DBAE45">
             <End Role="employees" EntitySet="employees" />
             <End Role="work_orders" EntitySet="work_orders" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_parts_orders" Association="Self.FK_order_parts_orders">
+          <AssociationSet Name="FK__order_par__order__4BAC3F29" Association="Self.FK__order_par__order__4BAC3F29">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="order_parts" EntitySet="order_parts" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_parts_parts" Association="Self.FK_order_parts_parts">
+          <AssociationSet Name="FK__order_par__part___4CA06362" Association="Self.FK__order_par__part___4CA06362">
             <End Role="parts" EntitySet="parts" />
             <End Role="order_parts" EntitySet="order_parts" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_services_orders" Association="Self.FK_order_services_orders">
+          <AssociationSet Name="FK__order_ser__order__52593CB8" Association="Self.FK__order_ser__order__52593CB8">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="order_services" EntitySet="order_services" />
           </AssociationSet>
-          <AssociationSet Name="FK_order_services_services" Association="Self.FK_order_services_services">
+          <AssociationSet Name="FK__order_ser__servi__534D60F1" Association="Self.FK__order_ser__servi__534D60F1">
             <End Role="services" EntitySet="services" />
             <End Role="order_services" EntitySet="order_services" />
           </AssociationSet>
-          <AssociationSet Name="FK_payments_orders" Association="Self.FK_payments_orders">
+          <AssociationSet Name="FK__payments__order___59063A47" Association="Self.FK__payments__order___59063A47">
             <End Role="work_orders" EntitySet="work_orders" />
             <End Role="payments" EntitySet="payments" />
           </AssociationSet>
-          <AssociationSet Name="FK_work_orders_vehicles" Association="Self.FK_work_orders_vehicles">
+          <AssociationSet Name="FK__work_orde__vehic__440B1D61" Association="Self.FK__work_orde__vehic__440B1D61">
             <End Role="vehicles" EntitySet="vehicles" />
             <End Role="work_orders" EntitySet="work_orders" />
           </AssociationSet>
@@ -691,6 +727,7 @@
                 <ScalarProperty Name="last_name" ColumnName="last_name" />
                 <ScalarProperty Name="role" ColumnName="role" />
                 <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
