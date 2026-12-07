@@ -1,29 +1,34 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using UP01.Core;
 
 namespace UP01.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для UserPage.xaml
-    /// </summary>
     public partial class UserPage : Page
     {
+        private int clientId;
+
         public UserPage()
         {
             InitializeComponent();
+
+            // Проверяем авторизацию и привязку к клиенту
+            if (AuthService.CurrentUser == null ||
+                !AuthService.CurrentUser.client_id.HasValue)
+            {
+                MessageBox.Show(
+                    "Не удалось определить учетную запись клиента.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                NavigationService.Navigate(new LoginPage());
+                return;
+            }
+
+            clientId = AuthService.CurrentUser.client_id.Value;
 
             SortComboBox.SelectedIndex = 0;
 
@@ -34,21 +39,21 @@ namespace UP01.Pages
 
         private void LoadUser()
         {
-            if (AuthService.CurrentUser == null)
-            {
-                UserNameTextBlock.Text = "Пользователь";
-                return;
-            }
-
             UserNameTextBlock.Text =
                 AuthService.CurrentUser.first_name + " " +
                 AuthService.CurrentUser.last_name;
         }
 
+        // Загружаем статистику только текущего клиента
         private void LoadStatistics()
         {
-            var vehicles = Core.Core.Context.vehicles.ToList();
-            var orders = Core.Core.Context.work_orders.ToList();
+            var vehicles = Core.Core.Context.vehicles
+                .Where(x => x.client_id == clientId)
+                .ToList();
+
+            var orders = Core.Core.Context.work_orders
+                .Where(x => x.vehicles.client_id == clientId)
+                .ToList();
 
             VehiclesCountTextBlock.Text =
                 vehicles.Count.ToString();
@@ -59,19 +64,26 @@ namespace UP01.Pages
             CompletedOrdersCountTextBlock.Text =
                 orders.Count(x =>
                     x.status != null &&
-                    x.status.ToLower() == "завершён").ToString();
+                    (x.status.ToLower() == "завершён" ||
+                     x.status.ToLower() == "завершен"))
+                .ToString();
         }
 
+        // Поиск и сортировка только данных текущего клиента
         private void ApplySearch()
         {
+            if (AuthService.CurrentUser == null)
+                return;
+
             string search = SearchTextBox.Text.Trim().ToLower();
             int tabIndex = DataTabControl.SelectedIndex;
             int sortIndex = SortComboBox.SelectedIndex;
 
             if (tabIndex == 0)
             {
-                var vehicles =
-                    Core.Core.Context.vehicles.AsQueryable();
+                var vehicles = Core.Core.Context.vehicles
+                    .Where(x => x.client_id == clientId)
+                    .ToList();
 
                 if (!string.IsNullOrWhiteSpace(search))
                 {
@@ -83,28 +95,36 @@ namespace UP01.Pages
                         (x.vin != null &&
                          x.vin.ToLower().Contains(search)) ||
                         (x.license_plate != null &&
-                         x.license_plate.ToLower().Contains(search)));
+                         x.license_plate.ToLower().Contains(search)))
+                        .ToList();
                 }
 
                 if (sortIndex == 1)
                 {
-                    vehicles = vehicles.OrderBy(x => x.make);
+                    vehicles = vehicles
+                        .OrderBy(x => x.make)
+                        .ToList();
                 }
                 else if (sortIndex == 2)
                 {
-                    vehicles = vehicles.OrderByDescending(x => x.make);
+                    vehicles = vehicles
+                        .OrderByDescending(x => x.make)
+                        .ToList();
                 }
                 else
                 {
-                    vehicles = vehicles.OrderBy(x => x.vehicle_id);
+                    vehicles = vehicles
+                        .OrderBy(x => x.vehicle_id)
+                        .ToList();
                 }
 
-                VehiclesDataGrid.ItemsSource = vehicles.ToList();
+                VehiclesDataGrid.ItemsSource = vehicles;
             }
             else if (tabIndex == 1)
             {
-                var orders =
-                    Core.Core.Context.work_orders.AsQueryable();
+                var orders = Core.Core.Context.work_orders
+                    .Where(x => x.vehicles.client_id == clientId)
+                    .ToList();
 
                 if (!string.IsNullOrWhiteSpace(search))
                 {
@@ -112,23 +132,30 @@ namespace UP01.Pages
                         (x.status != null &&
                          x.status.ToLower().Contains(search)) ||
                         x.order_id.ToString().Contains(search) ||
-                        x.vehicle_id.ToString().Contains(search));
+                        x.vehicle_id.ToString().Contains(search))
+                        .ToList();
                 }
 
                 if (sortIndex == 1)
                 {
-                    orders = orders.OrderBy(x => x.start_date);
+                    orders = orders
+                        .OrderBy(x => x.start_date)
+                        .ToList();
                 }
                 else if (sortIndex == 2)
                 {
-                    orders = orders.OrderByDescending(x => x.start_date);
+                    orders = orders
+                        .OrderByDescending(x => x.start_date)
+                        .ToList();
                 }
                 else
                 {
-                    orders = orders.OrderByDescending(x => x.start_date);
+                    orders = orders
+                        .OrderByDescending(x => x.start_date)
+                        .ToList();
                 }
 
-                OrdersDataGrid.ItemsSource = orders.ToList();
+                OrdersDataGrid.ItemsSource = orders;
             }
         }
 
