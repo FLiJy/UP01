@@ -10,8 +10,8 @@ namespace UP01.Core
 {
     public class Core
 {
-    public static AutoServiceDBEntities Context =
-        new AutoServiceDBEntities();
+    public static AutoServiceDBEntities1 Context =
+        new AutoServiceDBEntities1();
 
     public static users CurrentUSer { get; set; }
 

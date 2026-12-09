@@ -136,7 +136,8 @@
                     <Button
                         Grid.Column="2"
                         Content="Сбросить"
-                        Click="ResetButton_Click"/>
+                        Click="ResetButton_Click"
+                        HorizontalAlignment="Center"/>
 
                 </Grid>
 
@@ -438,6 +439,13 @@
                                 Margin="10,0,0,0"
                                 Background="{DynamicResource ErrorBrush}"
                                 Click="DeleteOrderButton_Click"/>
+                            <ComboBox
+                                x:Name="OrderStatusFilterComboBox"
+                                Width="180"
+                                Height="35"
+                                Margin="15,0,0,0"
+                                ToolTip="Фильтрация заказов по статусу"
+                                SelectionChanged="OrderStatusFilterComboBox_SelectionChanged"/> 
 
                         </StackPanel>
 

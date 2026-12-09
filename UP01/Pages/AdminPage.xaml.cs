@@ -37,6 +37,7 @@ namespace UP01.Pages
             LoadClients();
             LoadVehicles();
             LoadOrders();
+            LoadOrderStatusFilter();
             LoadStatistics();
             LoadParts();
             LoadServices();
@@ -88,6 +89,24 @@ namespace UP01.Pages
                     .OrderByDescending(x => x.start_date)
                     .ToList();
         }
+        private void LoadOrderStatusFilter()
+        {
+            List<string> statuses = new List<string>();
+
+            statuses.Add("Все статусы");
+
+            List<string> databaseStatuses = Core.Core.Context.work_orders
+                .Select(x => x.status)
+                .Where(x => x != null && x != "")
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
+
+            statuses.AddRange(databaseStatuses);
+
+            OrderStatusFilterComboBox.ItemsSource = statuses;
+            OrderStatusFilterComboBox.SelectedIndex = 0;
+        }
         private void LoadParts()
         {
             PartsDataGrid.ItemsSource =
@@ -110,68 +129,63 @@ namespace UP01.Pages
         }
 
 
+
         private void ApplySearch()
         {
             string search = SearchTextBox.Text.Trim().ToLower();
+            int tabIndex = AdminTabControl.SelectedIndex;
+            int sortIndex = SortComboBox.SelectedIndex;
 
             // СОТРУДНИКИ
-            if (AdminTabControl.SelectedIndex == 0)
+            if (tabIndex == 0)
             {
                 var employees = Core.Core.Context.employees.AsQueryable();
 
                 if (!string.IsNullOrWhiteSpace(search))
                 {
                     employees = employees.Where(x =>
-                        x.first_name.ToLower().Contains(search) ||
-                        x.last_name.ToLower().Contains(search) ||
+                        (x.first_name ?? "").ToLower().Contains(search) ||
+                        (x.last_name ?? "").ToLower().Contains(search) ||
                         (x.phone ?? "").ToLower().Contains(search) ||
-                        x.position.ToLower().Contains(search));
+                        (x.position ?? "").ToLower().Contains(search));
                 }
 
-                if (SortComboBox.SelectedIndex == 1)
-                {
+                if (sortIndex == 1)
                     employees = employees.OrderBy(x => x.first_name);
-                }
-                else if (SortComboBox.SelectedIndex == 2)
-                {
+                else if (sortIndex == 2)
                     employees = employees.OrderBy(x => x.last_name);
-                }
                 else
-                {
-                    employees = employees.OrderBy(x => x.last_name);
-                }
+                    employees = employees.OrderBy(x => x.employee_id);
 
                 EmployeesDataGrid.ItemsSource = employees.ToList();
             }
 
             // КЛИЕНТЫ
-            else if (AdminTabControl.SelectedIndex == 1)
+            else if (tabIndex == 1)
             {
                 var clients = Core.Core.Context.clients.AsQueryable();
 
                 if (!string.IsNullOrWhiteSpace(search))
                 {
                     clients = clients.Where(x =>
-                        x.first_name.ToLower().Contains(search) ||
-                        x.last_name.ToLower().Contains(search) ||
+                        (x.first_name ?? "").ToLower().Contains(search) ||
+                        (x.last_name ?? "").ToLower().Contains(search) ||
                         (x.phone ?? "").ToLower().Contains(search) ||
                         (x.email ?? "").ToLower().Contains(search));
                 }
 
-                if (SortComboBox.SelectedIndex == 1)
-                {
+                if (sortIndex == 1)
                     clients = clients.OrderBy(x => x.first_name);
-                }
-                else
-                {
+                else if (sortIndex == 2)
                     clients = clients.OrderBy(x => x.last_name);
-                }
+                else
+                    clients = clients.OrderBy(x => x.client_id);
 
                 ClientsDataGrid.ItemsSource = clients.ToList();
             }
 
             // АВТОМОБИЛИ
-            else if (AdminTabControl.SelectedIndex == 2)
+            else if (tabIndex == 2)
             {
                 var vehicles = Core.Core.Context.vehicles.AsQueryable();
 
@@ -184,18 +198,12 @@ namespace UP01.Pages
                         (x.license_plate ?? "").ToLower().Contains(search));
                 }
 
-                if (SortComboBox.SelectedIndex == 1)
-                {
+                if (sortIndex == 1)
                     vehicles = vehicles.OrderBy(x => x.make);
-                }
-                else if (SortComboBox.SelectedIndex == 2)
-                {
+                else if (sortIndex == 2)
                     vehicles = vehicles.OrderBy(x => x.model);
-                }
                 else
-                {
                     vehicles = vehicles.OrderBy(x => x.vehicle_id);
-                }
 
                 VehiclesDataGrid.ItemsSource = vehicles.ToList();
             }
@@ -208,12 +216,35 @@ namespace UP01.Pages
                     .Include("vehicles")
                     .AsQueryable();
 
+                // Поиск по статусу, номеру заказа,
+                // сотруднику и автомобилю
                 if (!string.IsNullOrWhiteSpace(search))
                 {
+                    int orderId;
+
+                    bool isOrderId = int.TryParse(search, out orderId);
+
                     orders = orders.Where(x =>
-                        (x.status ?? "").ToLower().Contains(search));
+                        (x.status ?? "").ToLower().Contains(search) ||
+                        (x.employees.first_name ?? "").ToLower().Contains(search) ||
+                        (x.employees.last_name ?? "").ToLower().Contains(search) ||
+                        (x.vehicles.make ?? "").ToLower().Contains(search) ||
+                        (x.vehicles.model ?? "").ToLower().Contains(search) ||
+                        (x.vehicles.license_plate ?? "").ToLower().Contains(search) ||
+                        (isOrderId && x.order_id == orderId));
                 }
 
+                // Фильтрация по выбранному статусу
+                string selectedStatus =
+                    OrderStatusFilterComboBox.SelectedItem as string;
+
+                if (!string.IsNullOrWhiteSpace(selectedStatus) &&
+                    selectedStatus != "Все статусы")
+                {
+                    orders = orders.Where(x => x.status == selectedStatus);
+                }
+
+                // Сортировка
                 if (SortComboBox.SelectedIndex == 1)
                 {
                     orders = orders.OrderBy(x => x.status);
@@ -225,8 +256,9 @@ namespace UP01.Pages
 
                 OrdersDataGrid.ItemsSource = orders.ToList();
             }
-            //ЗАПЧАСТИ
-            else if (AdminTabControl.SelectedIndex == 4)
+
+            // ЗАПЧАСТИ
+            else if (tabIndex == 4)
             {
                 var parts = Core.Core.Context.parts.AsQueryable();
 
@@ -239,23 +271,18 @@ namespace UP01.Pages
                         (x.supplier_name ?? "").ToLower().Contains(search));
                 }
 
-                if (SortComboBox.SelectedIndex == 1)
-                {
+                if (sortIndex == 1)
                     parts = parts.OrderBy(x => x.part_name);
-                }
-                else if (SortComboBox.SelectedIndex == 2)
-                {
+                else if (sortIndex == 2)
                     parts = parts.OrderBy(x => x.category_name);
-                }
                 else
-                {
                     parts = parts.OrderBy(x => x.part_id);
-                }
 
                 PartsDataGrid.ItemsSource = parts.ToList();
             }
+
             // УСЛУГИ
-            else if (AdminTabControl.SelectedIndex == 5)
+            else if (tabIndex == 5)
             {
                 var services = Core.Core.Context.services.AsQueryable();
 
@@ -266,18 +293,19 @@ namespace UP01.Pages
                         (x.description ?? "").ToLower().Contains(search));
                 }
 
-                if (SortComboBox.SelectedIndex == 1)
-                {
+                if (sortIndex == 1)
                     services = services.OrderBy(x => x.service_name);
-                }
+                else if (sortIndex == 2)
+                    services = services.OrderBy(x => x.price);
                 else
-                {
                     services = services.OrderBy(x => x.service_id);
-                }
 
                 ServicesDataGrid.ItemsSource = services.ToList();
             }
         }
+
+
+
 
 
         // =========================
@@ -285,6 +313,20 @@ namespace UP01.Pages
         // =========================
 
         private void SortComboBox_SelectionChanged(
+            object sender,
+            SelectionChangedEventArgs e)
+        {
+            if (!IsInitialized)
+                return;
+
+            ApplySearch();
+        }
+
+        // =========================
+        // ФИЛЬТРАЦИЯ ЗАКАЗОВ ПО СТАТУСУ
+        // =========================
+
+        private void OrderStatusFilterComboBox_SelectionChanged(
             object sender,
             SelectionChangedEventArgs e)
         {
@@ -306,8 +348,16 @@ namespace UP01.Pages
             if (!IsInitialized)
                 return;
 
+            // Игнорируем события SelectionChanged от вложенных элементов,
+            // например ComboBox внутри вкладок.
+            if (!ReferenceEquals(e.OriginalSource, AdminTabControl))
+                return;
+
             SearchTextBox.Clear();
             SortComboBox.SelectedIndex = 0;
+            OrderStatusFilterComboBox.SelectedIndex = 0;
+
+            ApplySearch();
         }
 
 
@@ -322,14 +372,11 @@ namespace UP01.Pages
         {
             SearchTextBox.Clear();
             SortComboBox.SelectedIndex = 0;
+            OrderStatusFilterComboBox.SelectedIndex = 0;
 
-            LoadEmployees();
-            LoadClients();
-            LoadVehicles();
-            LoadOrders();
+            ApplySearch();
+
             LoadStatistics();
-            LoadParts();
-            LoadServices();
         }
 
 
@@ -484,9 +531,9 @@ namespace UP01.Pages
         private void AddVehicleButton_Click(
         object sender,
         RoutedEventArgs e)
-            {
-                VehicleEditWindow window =
-                new VehicleEditWindow();
+        {
+            VehicleEditWindow window =
+            new VehicleEditWindow();
 
             if (window.ShowDialog() == true)
             {
@@ -531,7 +578,7 @@ namespace UP01.Pages
         private void DeleteVehicleButton_Click(
         object sender,
         RoutedEventArgs e)
-            {
+        {
             if (VehiclesDataGrid.SelectedItem == null)
             {
                 MessageBox.Show(
@@ -744,9 +791,9 @@ namespace UP01.Pages
         private void ExportDocxButton_Click(
             object sender,
             RoutedEventArgs e)
-                {
+        {
             ReportService.ExportWord();
-             }
+        }
 
 
         private void ExportPdfButton_Click(

@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
+using System;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+
 namespace UP01.Windows
 {
     public partial class EmployeeEditWindow : Window
@@ -18,7 +10,6 @@ namespace UP01.Windows
         private employees currentEmployee;
         private bool isEditMode;
 
-        // Добавление сотрудника
         public EmployeeEditWindow()
         {
             InitializeComponent();
@@ -31,7 +22,6 @@ namespace UP01.Windows
             IsActiveCheckBox.IsChecked = true;
         }
 
-        // Редактирование сотрудника
         public EmployeeEditWindow(employees employee)
         {
             InitializeComponent();
@@ -51,19 +41,90 @@ namespace UP01.Windows
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(FirstNameTextBox.Text) ||
-                string.IsNullOrWhiteSpace(LastNameTextBox.Text) ||
-                string.IsNullOrWhiteSpace(PositionTextBox.Text))
+            string firstName = FirstNameTextBox.Text.Trim();
+            string lastName = LastNameTextBox.Text.Trim();
+            string phone = PhoneTextBox.Text.Trim();
+            string position = PositionTextBox.Text.Trim();
+
+            // Проверка обязательных полей
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) ||
+                string.IsNullOrWhiteSpace(phone) ||
+                string.IsNullOrWhiteSpace(position))
             {
                 MessageBox.Show(
-                    "Заполните имя, фамилию и должность сотрудника.",
+                    "Заполните все поля сотрудника.",
                     "Ошибка",
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
-
                 return;
             }
 
+            // Проверка длины имени и фамилии
+            if (firstName.Length > 100 || lastName.Length > 100)
+            {
+                MessageBox.Show(
+                    "Имя и фамилия не должны превышать 100 символов.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            // Проверка должности
+            if (position.Length > 100)
+            {
+                MessageBox.Show(
+                    "Название должности не должно превышать 100 символов.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            // Проверка телефона
+            if (phone.Length > 20)
+            {
+                MessageBox.Show(
+                    "Номер телефона не должен превышать 20 символов.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            string digits = new string(
+                phone.Where(char.IsDigit).ToArray());
+
+            if (digits.Length < 10 || digits.Length > 15)
+            {
+                MessageBox.Show(
+                    "Введите корректный номер телефона.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            foreach (char symbol in phone)
+            {
+                if (!char.IsDigit(symbol) &&
+                    symbol != '+' &&
+                    symbol != '-' &&
+                    symbol != '(' &&
+                    symbol != ')' &&
+                    symbol != ' ')
+                {
+                    MessageBox.Show(
+                        "Телефон содержит недопустимые символы.",
+                        "Ошибка",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+            }
+
+            // Проверка даты
             if (HireDatePicker.SelectedDate == null)
             {
                 MessageBox.Show(
@@ -71,14 +132,24 @@ namespace UP01.Windows
                     "Ошибка",
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
-
                 return;
             }
 
-            currentEmployee.first_name = FirstNameTextBox.Text.Trim();
-            currentEmployee.last_name = LastNameTextBox.Text.Trim();
-            currentEmployee.phone = PhoneTextBox.Text.Trim();
-            currentEmployee.position = PositionTextBox.Text.Trim();
+            if (HireDatePicker.SelectedDate.Value.Date > DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Дата приёма на работу не может быть в будущем.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            // Заполнение объекта
+            currentEmployee.first_name = firstName;
+            currentEmployee.last_name = lastName;
+            currentEmployee.phone = phone;
+            currentEmployee.position = position;
             currentEmployee.hire_date = HireDatePicker.SelectedDate.Value;
             currentEmployee.is_active = IsActiveCheckBox.IsChecked == true;
 

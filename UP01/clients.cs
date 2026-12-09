@@ -17,8 +17,8 @@ namespace UP01
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public clients()
         {
-            this.vehicles = new HashSet<vehicles>();
             this.users = new HashSet<users>();
+            this.vehicles = new HashSet<vehicles>();
         }
     
         public int client_id { get; set; }
@@ -29,8 +29,8 @@ namespace UP01
         public System.DateTime created_at { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<vehicles> vehicles { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<users> users { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<vehicles> vehicles { get; set; }
     }
 }
