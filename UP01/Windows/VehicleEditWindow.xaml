@@ -9,17 +9,18 @@
         Width="550"
         Height="600"
         WindowStartupLocation="CenterScreen"
-        ResizeMode="NoResize"
+        ResizeMode="CanResize"
         Background="{DynamicResource PageBackgroundBrush}">
 
-    <Border
+        <Border
         Margin="20"
         Padding="25"
         Background="{DynamicResource CardBackgroundBrush}"
         CornerRadius="15">
-
+      
+        
         <Grid>
-
+            
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -169,8 +170,9 @@
                     Click="CancelButton_Click"/>
 
             </StackPanel>
-
+           
         </Grid>
     </Border>
+
 
 </Window>

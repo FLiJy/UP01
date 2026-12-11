@@ -205,6 +205,23 @@ namespace UP01.Windows
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
+            string article = ArticleTextBox.Text.Trim();
+
+            bool articleExists = Core.Core.Context.parts.Any(x =>
+                x.article != null &&
+                x.article.ToLower() == article.ToLower() &&
+                x.part_id != currentPart.part_id);
+
+            if (articleExists)
+            {
+                MessageBox.Show(
+                    "Запчасть с таким артикулом уже существует. Введите другой артикул.",
+                    "Повторяющийся артикул",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
         }
 
         private void CancelButton_Click(

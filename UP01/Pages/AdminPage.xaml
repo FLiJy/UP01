@@ -713,16 +713,7 @@
                             HorizontalAlignment="Center"
                             Margin="0,0,0,20"/>
 
-                        <Button
-                             Content="Экспорт в DOCX"
-                             Width="220"
-                             Click="ExportDocxButton_Click"/>
-
-                        <Button
-                             Content="Экспорт в PDF"
-                             Width="220"
-                             Margin="0,10,0,0"
-                             Click="ExportPdfButton_Click"/>
+                       
 
                         <Button
                             Content="Экспорт в XLSX"

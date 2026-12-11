@@ -423,10 +423,6 @@ namespace UP01.Pages
         }
 
 
-        // =========================
-        // CRUD - ПОКА ЗАГЛУШКИ
-        // =========================
-
         private void AddClientButton_Click(
          object sender,
          RoutedEventArgs e)
