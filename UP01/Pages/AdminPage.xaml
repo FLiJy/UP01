@@ -663,6 +663,78 @@
                     </Grid>
                 </TabItem>
 
+
+                <!-- ОПЛАТЫ -->
+
+                <TabItem Header="Оплаты">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+
+                            <Button Content="Добавить оплату"
+                    Width="140"
+                    Click="AddPaymentButton_Click"/>
+
+                            <Button Content="Изменить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Click="EditPaymentButton_Click"/>
+
+                            <Button Content="Удалить"
+                    Width="120"
+                    Margin="10,0,0,0"
+                    Background="{DynamicResource ErrorBrush}"
+                    Click="DeletePaymentButton_Click"/>
+
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="1"
+                  x:Name="PaymentsDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding payment_id}"
+                                    Width="55"/>
+
+                                <DataGridTextColumn Header="№ заказа"
+                                    Binding="{Binding order_id}"
+                                    Width="85"/>
+
+                                <DataGridTextColumn Header="Дата"
+                                    Binding="{Binding payment_date, StringFormat={}{0:dd.MM.yyyy}}"
+                                    Width="110"/>
+
+                                <DataGridTextColumn Header="Сумма"
+                                    Binding="{Binding amount, StringFormat={}{0:N2}}"
+                                    Width="120"/>
+
+                                <DataGridTextColumn Header="Способ оплаты"
+                                    Binding="{Binding payment_method}"
+                                    Width="*"/>
+
+                                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding payment_status}"
+                                    Width="150"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+
+
                 <!-- ГРАФИК -->
 
                 <TabItem Header="Статистика">

@@ -1,0 +1,82 @@
+﻿<Window x:Class="UP01.Windows.PaymentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оплата"
+        Height="510"
+        Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitle"
+                   Text="Добавление оплаты"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+
+            <TextBlock Text="Заказ"/>
+            <ComboBox x:Name="OrderComboBox"
+                      Height="32"
+                      Margin="0,5,0,15"
+                      DisplayMemberPath="DisplayText"
+                      SelectedValuePath="OrderId"/>
+
+            <TextBlock Text="Дата оплаты"/>
+            <DatePicker x:Name="PaymentDatePicker"
+                        Height="32"
+                        Margin="0,5,0,15"/>
+
+            <TextBlock Text="Сумма оплаты"/>
+            <TextBox x:Name="AmountTextBox"
+                     Height="32"
+                     Margin="0,5,0,15"/>
+
+            <TextBlock Text="Способ оплаты"/>
+            <ComboBox x:Name="PaymentMethodComboBox"
+                      Height="32"
+                      Margin="0,5,0,15">
+                <ComboBoxItem Content="Наличные"/>
+                <ComboBoxItem Content="Банковская карта"/>
+                <ComboBoxItem Content="Перевод"/>
+            </ComboBox>
+
+            <TextBlock Text="Статус оплаты"/>
+            <ComboBox x:Name="PaymentStatusComboBox"
+                      Height="32"
+                      Margin="0,5,0,15">
+                <ComboBoxItem Content="Оплачено"/>
+                <ComboBoxItem Content="Ожидает оплаты"/>
+                <ComboBoxItem Content="Возврат"/>
+            </ComboBox>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Сохранить"
+                    Width="110"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена"
+                    Width="100"
+                    Height="35"
+                    Click="CancelButton_Click"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
+
+

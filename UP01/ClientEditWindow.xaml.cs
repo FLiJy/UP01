@@ -1,234 +1,196 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace UP01
 {
-    /// <summary>
-    /// Логика взаимодействия для ClientEditWindow.xaml
-    /// </summary>
     public partial class ClientEditWindow : Window
     {
         private dynamic currentClient;
         private bool isEdit;
 
+        // Добавление клиента
         public ClientEditWindow()
         {
             InitializeComponent();
 
-            currentClient =
-                Core.Core.Context.clients.Create();
-
+            currentClient = Core.Core.Context.clients.Create();
             isEdit = false;
         }
+
+        // Редактирование клиента
         public ClientEditWindow(object client)
         {
             InitializeComponent();
 
             currentClient = client;
-
             isEdit = true;
 
-            TitleTextBlock.Text =
-                "Редактирование клиента";
+            TitleTextBlock.Text = "Редактирование клиента";
 
             LoadClient();
         }
 
-
-        // =========================
-        // ЗАГРУЗКА КЛИЕНТА
-        // =========================
-
+        // Загрузка данных клиента
         private void LoadClient()
         {
-            FirstNameTextBox.Text =
-                currentClient.first_name;
-
-            LastNameTextBox.Text =
-                currentClient.last_name;
-
-            PhoneTextBox.Text =
-                currentClient.phone;
-
-            EmailTextBox.Text =
-                currentClient.email;
+            FirstNameTextBox.Text = currentClient.first_name;
+            LastNameTextBox.Text = currentClient.last_name;
+            PhoneTextBox.Text = currentClient.phone;
+            EmailTextBox.Text = currentClient.email;
         }
 
+        // Отображение ошибки
+        private void ShowError(string message, Control control)
+        {
+            ErrorTextBlock.Text = message;
+            ErrorTextBlock.Visibility = Visibility.Visible;
 
-        // =========================
-        // СОХРАНЕНИЕ
-        // =========================
+            control.Focus();
+        }
 
+        // Сохранение клиента
         private void SaveButton_Click(
             object sender,
             RoutedEventArgs e)
         {
             ErrorTextBlock.Text = "";
+            ErrorTextBlock.Visibility = Visibility.Collapsed;
 
-            string firstName =
-                FirstNameTextBox.Text.Trim();
+            string firstName = FirstNameTextBox.Text.Trim();
+            string lastName = LastNameTextBox.Text.Trim();
+            string phone = PhoneTextBox.Text.Trim();
+            string email = EmailTextBox.Text.Trim();
 
-            string lastName =
-                LastNameTextBox.Text.Trim();
-
-            string phone =
-                PhoneTextBox.Text.Trim();
-
-            string email =
-                EmailTextBox.Text.Trim();
-
-
-            // Имя
-
+            // Проверка имени
             if (string.IsNullOrWhiteSpace(firstName))
             {
-                ErrorTextBlock.Text =
-                    "Введите имя.";
-
+                ShowError("Введите имя клиента.", FirstNameTextBox);
                 return;
             }
 
+            if (!Regex.IsMatch(firstName, @"^[А-Яа-яЁёA-Za-z]+$"))
+            {
+                ShowError(
+                    "Имя должно содержать только буквы.",
+                    FirstNameTextBox);
+                return;
+            }
 
-            // Фамилия
-
+            // Проверка фамилии
             if (string.IsNullOrWhiteSpace(lastName))
             {
-                ErrorTextBlock.Text =
-                    "Введите фамилию.";
-
+                ShowError("Введите фамилию клиента.", LastNameTextBox);
                 return;
             }
 
-
-            // Телефон
-
-            if (!Regex.IsMatch(
-                phone,
-                @"^\+7\d{10}$"))
+            if (!Regex.IsMatch(lastName, @"^[А-Яа-яЁёA-Za-z]+$"))
             {
-                ErrorTextBlock.Text =
-                    "Телефон должен быть в формате +79991234567.";
-
+                ShowError(
+                    "Фамилия должна содержать только буквы.",
+                    LastNameTextBox);
                 return;
             }
 
-
-            // Email
-
-            if (!Regex.IsMatch(
-                email,
-                @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            // Проверка телефона
+            if (string.IsNullOrWhiteSpace(phone))
             {
-                ErrorTextBlock.Text =
-                    "Введите корректный Email.";
-
+                ShowError("Введите номер телефона.", PhoneTextBox);
                 return;
             }
 
+            if (!Regex.IsMatch(phone, @"^\+7\d{10}$"))
+            {
+                ShowError(
+                    "Телефон должен быть в формате +79991234567.",
+                    PhoneTextBox);
+                return;
+            }
 
-            // Заполняем объект
+            // Проверка Email
+            if (!string.IsNullOrWhiteSpace(email))
+            {
+                if (!Regex.IsMatch(
+                    email,
+                    @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                {
+                    ShowError(
+                        "Введите корректный Email.",
+                        EmailTextBox);
+                    return;
+                }
+            }
 
-            currentClient.first_name =
-                firstName;
-
-            currentClient.last_name =
-                lastName;
-
-            currentClient.phone =
-                phone;
+            // Заполнение объекта
+            currentClient.first_name = firstName;
+            currentClient.last_name = lastName;
+            currentClient.phone = phone;
 
             currentClient.email =
-                email;
-
-
-            // Добавление
-
-            if (!isEdit)
-            {
-                currentClient.created_at =
-                    DateTime.Now;
-
-                Core.Core.Context.clients.Add(
-                    currentClient);
-            }
-
+                string.IsNullOrWhiteSpace(email) ? null : email;
 
             try
             {
+                // Добавление нового клиента
+                if (!isEdit)
+                {
+                    currentClient.created_at = DateTime.Now;
+
+                    Core.Core.Context.clients.Add(currentClient);
+                }
+
+                // Сохранение изменений
                 Core.Core.Context.SaveChanges();
 
                 MessageBox.Show(
                     isEdit
-                        ? "Данные клиента изменены."
+                        ? "Данные клиента успешно изменены."
                         : "Клиент успешно добавлен.",
-                    "Готово",
+                    "Успех",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
 
                 DialogResult = true;
+                Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Не удалось сохранить данные клиента.",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                ShowError(
+                    "Не удалось сохранить данные клиента. " +
+                    ex.GetBaseException().Message,
+                    EmailTextBox);
             }
         }
 
-
-        // =========================
-        // БУКВЫ
-        // =========================
-
+        // Разрешены только буквы
         private void LettersOnly_PreviewTextInput(
             object sender,
             TextCompositionEventArgs e)
         {
-            e.Handled =
-                !Regex.IsMatch(
-                    e.Text,
-                    @"^[А-Яа-яA-Za-zЁё]+$");
+            e.Handled = !Regex.IsMatch(
+                e.Text,
+                @"^[А-Яа-яЁёA-Za-z]+$");
         }
 
-
-        // =========================
-        // ТЕЛЕФОН
-        // =========================
-
+        // Разрешены цифры и плюс
         private void Phone_PreviewTextInput(
             object sender,
             TextCompositionEventArgs e)
         {
-            e.Handled =
-                !Regex.IsMatch(
-                    e.Text,
-                    @"^[0-9+]+$");
+            e.Handled = !Regex.IsMatch(
+                e.Text,
+                @"^[0-9+]+$");
         }
 
-
-        // =========================
-        // ОТМЕНА
-        // =========================
-
+        // Отмена
         private void CancelButton_Click(
             object sender,
             RoutedEventArgs e)
         {
             DialogResult = false;
+            Close();
         }
     }
 }

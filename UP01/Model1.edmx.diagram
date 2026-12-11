@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="55ac41a100bc4fdc837dab0f96798847" Name="Diagram1">
+        <EntityTypeShape EntityType="AutoServiceDBModel.clients" Width="1.5" PointX="0.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.employees" Width="1.5" PointX="3" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.order_parts" Width="1.5" PointX="7.5" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.order_services" Width="1.5" PointX="10.5" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.parts" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.payments" Width="1.5" PointX="7.5" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.services" Width="1.5" PointX="8.25" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.users" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.vehicles" Width="1.5" PointX="3" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoServiceDBModel.work_orders" Width="1.5" PointX="5.25" PointY="7.625" IsExpanded="true" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__users__client_id__38996AB5" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__vehicles__client__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__work_orde__emplo__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__order_par__order__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__order_par__part___46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__order_ser__order__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__order_ser__servi__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__payments__order___4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoServiceDBModel.FK__work_orde__vehic__403A8C7D" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -13,10 +13,10 @@ namespace UP01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class AutoServiceDBEntities1 : DbContext
+    public partial class AutoServiceDBEntities2 : DbContext
     {
-        public AutoServiceDBEntities1()
-            : base("name=AutoServiceDBEntities1")
+        public AutoServiceDBEntities2()
+            : base("name=AutoServiceDBEntities2")
         {
         }
     
@@ -32,7 +32,6 @@ namespace UP01
         public virtual DbSet<parts> parts { get; set; }
         public virtual DbSet<payments> payments { get; set; }
         public virtual DbSet<services> services { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<users> users { get; set; }
         public virtual DbSet<vehicles> vehicles { get; set; }
         public virtual DbSet<work_orders> work_orders { get; set; }

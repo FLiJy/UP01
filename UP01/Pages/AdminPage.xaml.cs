@@ -41,6 +41,7 @@ namespace UP01.Pages
             LoadStatistics();
             LoadParts();
             LoadServices();
+            LoadPayments();
         }
 
 
@@ -86,6 +87,7 @@ namespace UP01.Pages
                 Core.Core.Context.work_orders
                     .Include("employees")
                     .Include("vehicles")
+                    .Include("payments")
                     .OrderByDescending(x => x.start_date)
                     .ToList();
         }
@@ -408,6 +410,110 @@ namespace UP01.Pages
                     .OrderBy(x => x.service_name)
                     .ToList();
         }
+
+        private void LoadPayments()
+        {
+            PaymentsDataGrid.ItemsSource =
+                Core.Core.Context.payments
+                    .OrderByDescending(x => x.payment_date)
+                    .ToList();
+        }
+
+        private void AddPaymentButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            PaymentEditWindow window =
+                new PaymentEditWindow();
+
+            if (window.ShowDialog() == true)
+            {
+                LoadPayments();
+            }
+        }
+
+        private void EditPaymentButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            payments selectedPayment =
+                PaymentsDataGrid.SelectedItem as payments;
+
+            if (selectedPayment == null)
+            {
+                MessageBox.Show(
+                    "Выберите оплату для редактирования.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            PaymentEditWindow window =
+                new PaymentEditWindow(selectedPayment);
+
+            if (window.ShowDialog() == true)
+            {
+                LoadPayments();
+            }
+        }
+
+        private void DeletePaymentButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            payments selectedPayment =
+                PaymentsDataGrid.SelectedItem as payments;
+
+            if (selectedPayment == null)
+            {
+                MessageBox.Show(
+                    "Выберите оплату для удаления.",
+                    "Внимание",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            MessageBoxResult result =
+                MessageBox.Show(
+                    "Удалить оплату №" +
+                    selectedPayment.payment_id + "?",
+                    "Подтверждение удаления",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                Core.Core.Context.payments.Remove(selectedPayment);
+
+                Core.Core.Context.SaveChanges();
+
+                LoadPayments();
+
+                MessageBox.Show(
+                    "Оплата успешно удалена.",
+                    "Готово",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось удалить оплату:\n\n" + ex.Message,
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+
+
 
         private void RefreshStatisticsButton_Click(
             object sender,
