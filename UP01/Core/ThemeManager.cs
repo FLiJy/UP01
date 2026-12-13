@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 
-namespace UP01.Core
+namespace AutoService.Core
 {
     public static class ThemeManager
     {

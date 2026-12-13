@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace UP01
+namespace AutoService
 {
     using System;
     using System.Data.Entity;

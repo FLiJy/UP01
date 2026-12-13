@@ -5,9 +5,9 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using UP01.Core;
+using AutoService.Core;
 
-namespace UP01
+namespace AutoService
 {
     /// <summary>
     /// Логика взаимодействия для App.xaml

@@ -3,7 +3,7 @@ using System.Linq;
 using System.Net.Mail;
 using System.Data.Entity;
 
-namespace UP01.Core
+namespace AutoService.Core
 {
     public static class AuthService
     {

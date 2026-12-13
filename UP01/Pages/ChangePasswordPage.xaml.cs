@@ -12,9 +12,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using UP01.Core;
+using AutoService.Core;
 
-namespace UP01.Pages
+namespace AutoService.Pages
 {
     /// <summary>
     /// Логика взаимодействия для ChangePasswordPage.xaml

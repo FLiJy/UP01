@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
-namespace UP01.Windows
+namespace AutoService.Windows
 {
     public partial class OrderEditWindow : Window
     {

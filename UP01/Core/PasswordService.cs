@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace UP01.Core
+namespace AutoService.Core
 {
     public static class PasswordService
     {

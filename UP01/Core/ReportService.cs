@@ -11,7 +11,7 @@ using Xceed.Document.NET;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.DocumentObjectModel;
 
-namespace UP01.Core
+namespace AutoService.Core
 {
     public static class ReportService
     {

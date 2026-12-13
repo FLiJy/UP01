@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace UP01
+namespace AutoService
 {
     public partial class ClientEditWindow : Window
     {

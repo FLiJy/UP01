@@ -12,9 +12,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using UP01;
-using UP01.Core;
-namespace UP01.Pages
+using AutoService;
+using AutoService.Core;
+namespace AutoService.Pages
 {
     /// <summary>
     /// Логика взаимодействия для LoginPage.xaml

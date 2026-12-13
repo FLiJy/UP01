@@ -13,13 +13,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using UP01.Core;
-using UP01.Windows;
+using AutoService.Core;
+using AutoService.Windows;
 using Xceed.Words.NET;
 using Xceed.Document.NET;
 using Xceed;
 
-namespace UP01.Pages
+namespace AutoService.Pages
 {
     /// <summary>
     /// Логика взаимодействия для AdminPage.xaml

@@ -2,9 +2,9 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using UP01.Core;
+using AutoService.Core;
 
-namespace UP01.Pages
+namespace AutoService.Pages
 {
     public partial class UserPage : Page
     {

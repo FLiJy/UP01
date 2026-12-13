@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 
-namespace UP01.Windows
+namespace AutoService.Windows
 {
     public partial class PaymentEditWindow : Window
     {

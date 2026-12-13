@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using UP01;
+using AutoService;
 
-namespace UP01.Core
+namespace AutoService.Core
 {
     public class Core
 {
